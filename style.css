@@ -1,0 +1,15 @@
+@keyframes namePulse {
+    0%, 100% {
+      opacity: 0.35;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.6;
+      transform: scale(1.04);
+    }
+  }
+  
+  .animate-name-pulse {
+    animation: namePulse 4s ease-in-out infinite;
+  }
+  

@@ -1,0 +1,20 @@
+INSTRUCTIONS POUR AJOUTER LES FICHIERS AUDIO
+=============================================
+
+1. SON DE CLIC (optionnel):
+   - Placez un fichier "click.mp3" ou "click.ogg" dans le dossier assets/
+   - Si aucun fichier n'est trouvé, un son de clic sera généré automatiquement
+
+2. MUSIQUE DE FOND:
+   - Placez un fichier "background-music.mp3" ou "background-music.ogg" dans le dossier assets/
+   - Formats supportés: MP3, OGG
+   - Le volume est réglé à 30% par défaut
+   - La musique se met en boucle automatiquement
+
+3. CONTRÔLE:
+   - Un bouton de contrôle apparaît en bas de la page
+   - Cliquez dessus pour activer/désactiver la musique
+   - La musique nécessite une interaction utilisateur pour démarrer (politique des navigateurs)
+
+NOTE: Si vous n'ajoutez pas de fichiers audio, le système utilisera un son de clic généré automatiquement.
+

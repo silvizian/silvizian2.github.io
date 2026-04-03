@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="Je ne meurs généralement pas. mais quand je le fais, je ne le fais pas." />
+    <link rel="icon" href="assets/favicon.gif">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Silvizian</title>
+    <meta property="og:title" content="Janif Trap | Elzx Crew">
+    <meta property="og:url" content="https://silvizian.github.io/">
+    <meta property="og:image" content="assets/ogimage.gif">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:description" content="Je ne meurs généralement pas. mais quand je le fais, je ne le fais pas.">    
+    <link rel="apple-touch-icon" href="assets/icon192.png" />
+    <link rel="manifest" href="manifest.json" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @keyframes float {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-15px) rotate(5deg); }
+      }
+      @keyframes glow {
+        0%, 100% { opacity: 0.4; box-shadow: 0 0 20px rgba(255,255,255,0.1); }
+        50% { opacity: 1; box-shadow: 0 0 40px rgba(255,255,255,0.3); }
+      }
+      @keyframes shimmer {
+        0% { background-position: -1000px 0; }
+        100% { background-position: 1000px 0; }
+      }
+      @keyframes pulse-glow {
+        0%, 100% { transform: scale(1); opacity: 0.5; }
+        50% { transform: scale(1.1); opacity: 0.8; }
+      }
+      @keyframes slide-in {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes gradient-shift {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+      }
+      .animate-float {
+        animation: float 5s ease-in-out infinite;
+      }
+      .animate-glow {
+        animation: glow 3s ease-in-out infinite;
+      }
+      .animate-pulse-glow {
+        animation: pulse-glow 2s ease-in-out infinite;
+      }
+      .shimmer {
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        background-size: 1000px 100%;
+        animation: shimmer 3s infinite;
+      }
+      .gradient-animated {
+        background-size: 200% 200%;
+        animation: gradient-shift 5s ease infinite;
+      }
+      .slide-in {
+        animation: slide-in 0.6s ease-out forwards;
+      }
+      .glass-effect {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      .link-hover {
+        position: relative;
+        overflow: hidden;
+      }
+      .link-hover::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+        transition: left 0.5s;
+      }
+      .link-hover:hover::before {
+        left: 100%;
+      }
+      /* Scrollbar invisible */
+      .links-scroll {
+        -ms-overflow-style: none;  /* IE et Edge */
+        scrollbar-width: none;  /* Firefox */
+      }
+      .links-scroll::-webkit-scrollbar {
+        display: none;  /* Chrome, Safari, Opera */
+        width: 0;
+        height: 0;
+      }
+      /* Menu déroulant */
+      .dropdown-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+        opacity: 0;
+      }
+      .dropdown-content.open {
+        max-height: 1000px;
+        opacity: 1;
+        transition: max-height 0.4s ease-in, opacity 0.3s ease-in;
+      }
+      .dropdown-arrow {
+        transition: transform 0.3s ease;
+      }
+      .dropdown-arrow.open {
+        transform: rotate(180deg);
+      }
+    </style>
+  </head>
+  <body class="bg-black text-white min-h-screen flex items-start md:items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <noscript>Vous devez activer JavaScript pour exécuter cette application.</noscript>
+    
+    <!-- Background avec effets -->
+    <div class="fixed inset-0 z-0">
+      <img src="assets/background.gif" alt="Background" class="w-full h-full object-cover opacity-25" />
+      <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black/80"></div>
+      
+      <!-- Particules animées -->
+      <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute top-1/4 left-1/4 w-2 h-2 bg-white rounded-full animate-float opacity-60 blur-sm"></div>
+        <div class="absolute top-1/3 right-1/4 w-1 h-1 bg-white rounded-full animate-float opacity-40 blur-sm" style="animation-delay: 1s;"></div>
+        <div class="absolute bottom-1/4 left-1/3 w-1.5 h-1.5 bg-white rounded-full animate-float opacity-50 blur-sm" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/2 right-1/3 w-1 h-1 bg-white rounded-full animate-float opacity-30 blur-sm" style="animation-delay: 3s;"></div>
+        <div class="absolute bottom-1/3 right-1/2 w-2 h-2 bg-white rounded-full animate-float opacity-40 blur-sm" style="animation-delay: 4s;"></div>
+        <div class="absolute top-3/4 left-1/2 w-1 h-1 bg-white rounded-full animate-float opacity-35 blur-sm" style="animation-delay: 1.5s;"></div>
+        <div class="absolute bottom-1/2 left-1/4 w-1.5 h-1.5 bg-white rounded-full animate-float opacity-45 blur-sm" style="animation-delay: 2.5s;"></div>
+      </div>
+
+      <!-- Effets de lumière en arrière-plan -->
+      <div class="absolute top-0 left-0 w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 bg-white/5 rounded-full blur-3xl animate-pulse-glow"></div>
+      <div class="absolute bottom-0 right-0 w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 bg-white/5 rounded-full blur-3xl animate-pulse-glow" style="animation-delay: 1.5s;"></div>
+      <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 bg-white/3 rounded-full blur-2xl animate-pulse-glow" style="animation-delay: 0.75s;"></div>
+    </div>
+
+    <!-- Contenu principal -->
+    <div class="relative z-10 w-full max-w-md sm:max-w-lg md:max-w-xl space-y-4 md:space-y-5 slide-in py-6 sm:py-8 md:py-4 px-2 sm:px-4">
+      
+      <!-- Avatar et nom avec effets -->
+      <div class="text-center space-y-3 md:space-y-4">
+        <div class="relative inline-block animate-float">
+          <div class="absolute -inset-3 md:-inset-4 bg-gradient-to-r from-white/20 via-white/10 to-white/20 rounded-full blur-xl animate-glow"></div>
+          <img src="assets/favicon.gif" alt="Avatar" 
+               class="relative w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 mx-auto rounded-full border-2 border-white/30 shadow-2xl hover:border-white/60 transition-all duration-500 hover:scale-110 animate-pulse-glow" />
+          <div class="absolute inset-0 rounded-full shimmer"></div>
+        </div>
+        <div class="space-y-2">
+          <div class="relative inline-block">
+  
+            <!-- Glow derrière -->
+            <span class="absolute inset-0 mx-auto flex justify-center
+                         animate-name-pulse
+                         bg-white/25 blur-lg
+                         text-4xl sm:text-5xl md:text-6xl
+                         font-extrabold text-transparent select-none
+                         font-[Oxanium] tracking-widest
+                         font-[Oxanium]"> 
+            </span>       
+
+            <!-- Texte principal -->
+            <h1 class="relative bg-gradient-to-r from-white via-gray-300 to-white
+                       bg-clip-text text-transparent
+                       text-4xl sm:text-5xl md:text-6xl
+                       font-extrabold tracking-wide
+                       font-[Oxanium] tracking-widest
+                       font-[Oxanium]">
+              Silvizian
+            </h1>
+          </div>
+          <div class="flex items-center justify-center gap-2 my-3 md:my-4">
+            <div class="h-px w-12 sm:w-16 bg-gradient-to-r from-transparent via-white/50 to-transparent"></div>
+            <div class="w-1 h-1 sm:w-1.5 sm:h-1.5 bg-white rounded-full animate-pulse-glow"></div>
+            <div class="h-px w-12 sm:w-16 bg-gradient-to-r from-transparent via-white/50 to-transparent"></div>
+          </div>
+          <p class="text-gray-300 text-xs sm:text-sm italic leading-relaxed transform transition-all duration-500 hover:text-white hover:scale-105 px-2">
+            "People’s Federal Soviet Republic of Quebekistan"<br />
+            Freelance Photoshop designer<br />
+            Modder gaming • creative mindset<br />
+            † Dieu Seth †
+          </p>
+        </div>
+      </div>
+      
+
+
+      <!-- Menus Déroulants -->
+      <div id="dropdown-menus-container" class="space-y-10 sm:space-y-2">
+        <!-- Les menus déroulants seront générés ici par JavaScript -->
+      </div>
+
+      <!-- Ligne décorative en bas -->
+      <div class="flex items-center justify-center gap-2 pt-3 md:pt-4">
+        <div class="h-px w-16 sm:w-20 bg-gradient-to-r from-transparent via-white/30 to-transparent"></div>
+        <div class="w-1 h-1 bg-white rounded-full animate-pulse-glow"></div>
+        <div class="h-px w-16 sm:w-20 bg-gradient-to-r from-transparent via-white/30 to-transparent"></div>
+      </div>
+
+      <!-- Contrôle musique -->
+      <div class="flex justify-center pt-3 md:pt-4 pb-2 md:pb-4">
+        <button id="music-toggle" class="glass-effect hover:bg-white/15 border border-white/20 hover:border-white/50 rounded-full p-2.5 sm:p-3 transition-all duration-300 hover:scale-110 relative group animate-pulse-glow" title="Activer/Désactiver la musique">
+          <svg id="music-icon-play" class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <svg id="music-icon-pause" class="w-4 h-4 sm:w-5 sm:h-5 text-white hidden" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Éléments audio -->
+    <audio id="click-sound" preload="auto">
+      <source src="assets/click.mp3" type="audio/mpeg">
+      <source src="assets/click.ogg" type="audio/ogg">
+    </audio>
+    <audio id="background-music" loop preload="auto">
+      <source src="assets/background-music.mp3" type="audio/mpeg">
+      <source src="assets/background-music.ogg" type="audio/ogg">
+    </audio>
+
+    <script>
+      // ============================================
+      // CONFIGURATION DES MENUS DÉROULANTS - MODIFIEZ ICI !
+      // ============================================
+      // Format: { title: "Titre du menu", links: [...] }
+      // Format lien: { name: "Nom du lien", url: "https://...", icon: "nom_icone", gradient: "couleur1,couleur2" }
+      // Icônes disponibles: twitter, instagram, github, youtube, tiktok, discord, twitch, linkedin, custom
+      // Pour custom, ajoutez un champ "svg" avec le code SVG de l'icône
+      
+      const dropdownMenus = [
+        {
+          title: "Personal Space",
+          openByDefault: false,
+          links: [
+            { name: "Instagram", url: "https://www.instagram.com/janif_trap/", icon: "instagram", gradient: "purple-500,pink-500,orange-500" },
+            { name: "TikTok", url: "https://www.tiktok.com/@janif.trap", icon: "tiktok", gradient: "cyan-500,pink-500" },
+            { name: "VKontakte", url: "https://vk.com/janif_trap", icon: "VKontakte", gradient: "blue-500,blue-500" },
+            { name: "Spotify", url: "https://open.spotify.com/user/okj6m2xqs1wtu1r7cy5aqhp7a", icon: "spotify", gradient: "purple-500,pink-500,orange-500" },
+            { name: "Telegram", url: "https://t.me/janif_trap", icon: "telegram", gradient: "from-sky-400 to-cyan-500" },
+          ]
+        }, 
+        {
+          title: "Pro & Content",
+          openByDefault: false,
+          links: [
+            { name: "Instagram", url: "https://www.instagram.com/elzx.crew/", icon: "instagram", gradient: "purple-500,pink-500,orange-500" },
+            { name: "YouTube", url: "https://www.youtube.com/@silvizian", icon: "youtube", gradient: "red-500,red-500" },
+            { name: "Onlyfans", url: "https://onlyfans.com/silvizian", icon: "Onlyfans", gradient: "purple-500,purple-500" },
+          ]
+        },
+        {
+          title: "Development & Community",
+          openByDefault: false,
+          links: [
+            { name: "GitHub", url: "https://github.com/silvizian", icon: "github", gradient: "gray-500,gray-500" },
+            { name: "Discord", url: "https://discord.com/invite/XT5EnwREGK", icon: "discord", gradient: "indigo-500,indigo-500" },
+            { name: "Telegram", url: "https://t.me/silvizian", icon: "telegram", gradient: "from-sky-400 to-cyan-500" },
+          ]
+        },
+      ];
+
+      // Icônes SVG prédéfinies
+      const icons = {
+        twitter: '<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>',
+        instagram: '<path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>',
+        github: '<path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>',
+        youtube: '<path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>',
+        tiktok: '<path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>',
+        discord: '<path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>',
+        twitch: '<path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/>',
+        vkontakte: '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM8.5 7.5l3 4.5-3 4.5h2l2-3 2 3h2l-3-4.5 3-4.5h-2l-2 3-2-3H8.5z"/>',
+        onlyfans: '<path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 21c-4.97 0-9-4.03-9-9s4.03-9 9-9 9 4.03 9 9-4.03 9-9 9zm0-7c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-5c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/>',
+        spotify: '<path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.34-9.84-1.26-.42.12-.84-.18-.96-.6-.12-.42.18-.84.6-.96 3.96-1.14 7.86-.48 10.98 1.38.42.18.54.78.24 1.2zm1.44-3.24c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-1.02-.12-1.14-.6-.12-.48.12-1.02.6-1.14 4.32-1.32 9.66-.66 13.38 1.56.48.24.66.9.36 1.26zm.12-3.36C13.14 7.8 8.7 7.44 5.16 8.4c-.6.18-1.2-.12-1.38-.72-.18-.6.12-1.2.72-1.38 4.08-1.2 9.12-.84 13.08 1.08.6.36.84 1.08.48 1.68-.36.6-1.08.84-1.68.48z"/>',
+        telegram: '<path d="M22.5 2.5L1.5 11.1c-1.4.6-1.4 1.5-.3 1.8l5.4 1.7 2.1 6.3c.3.8.5 1.1 1.1 1.1.6 0 .9-.3 1.2-.6l3-2.9 6.3 4.6c1.2.7 2 .3 2.3-1.1l3.6-17c.4-1.8-.7-2.6-2.4-1.9z"/>'
+      };
+
+      // Fonction pour créer un élément de lien
+      function createLinkElement(link, delay, isSecondary = false) {
+        const gradientColors = link.gradient.split(',');
+        const gradientClass = gradientColors.length === 2 
+          ? `from-${gradientColors[0]}/0 via-${gradientColors[1]}/10 to-${gradientColors[0]}/0`
+          : `from-${gradientColors[0]}/0 via-${gradientColors[1]}/10 via-${gradientColors[2]}/10 to-${gradientColors[0]}/0`;
+        
+        const iconSvg = link.icon === 'custom' && link.svg 
+          ? link.svg 
+          : icons[link.icon.toLowerCase()] || icons.github;
+
+        const linkElement = document.createElement('a');
+        linkElement.href = link.url;
+        linkElement.target = '_blank';
+        linkElement.rel = 'noopener noreferrer';
+        
+        // Style légèrement différent pour les liens secondaires avec responsive
+        const baseClasses = `link-hover block w-full glass-effect hover:bg-white/15 border rounded-xl text-center transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-white/20 relative group slide-in`;
+        const borderClass = isSecondary 
+          ? 'border-white/15 hover:border-white/40 px-4 py-2.5 sm:px-5 sm:py-3' 
+          : 'border-white/20 hover:border-white/50 px-4 py-3 sm:px-5 sm:py-3.5 md:px-6 md:py-4';
+        
+        linkElement.className = `${baseClasses} ${borderClass}`;
+        linkElement.style.animationDelay = `${delay}s`;
+        
+        // Tailles responsive pour texte et icônes
+        const textSize = isSecondary 
+          ? 'text-xs sm:text-sm' 
+          : 'text-sm sm:text-base font-medium';
+        const iconSize = isSecondary 
+          ? 'w-3.5 h-3.5 sm:w-4 sm:h-4' 
+          : 'w-4 h-4 sm:w-5 sm:h-5';
+        
+        linkElement.innerHTML = `
+          <span class="${textSize} text-white group-hover:text-white relative z-10 flex items-center justify-center gap-2">
+            <svg class="${iconSize}" fill="currentColor" viewBox="0 0 24 24">${iconSvg}</svg>
+            ${link.name}
+          </span>
+          <div class="absolute inset-0 rounded-xl bg-gradient-to-r ${gradientClass} opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        `;
+
+        return linkElement;
+      }
+
+      // Fonction pour créer un menu déroulant
+      function createDropdownMenu(menu, index) {
+        const menuContainer = document.createElement('div');
+        menuContainer.className = 'space-y-2';
+        
+        const menuId = `dropdown-menu-${index}`;
+        const contentId = `dropdown-content-${index}`;
+        const arrowId = `dropdown-arrow-${index}`;
+        const isOpen = menu.openByDefault || false;
+        
+        // En-tête du menu (cliquable)
+        const header = document.createElement('button');
+        header.className = 'w-full glass-effect hover:bg-white/15 border border-white/20 hover:border-white/50 rounded-xl px-4 py-3 sm:px-5 sm:py-3.5 md:px-6 md:py-4 text-left transition-all duration-300 hover:scale-[1.02] relative group flex items-center justify-between';
+        header.onclick = () => toggleDropdown(contentId, arrowId);
+        
+        header.innerHTML = `
+          <span class="text-sm sm:text-base font-medium text-white flex items-center gap-2">
+            <span>${menu.title}</span>
+          </span>
+          <svg id="${arrowId}" class="w-4 h-4 sm:w-5 sm:h-5 text-white/70 dropdown-arrow ${isOpen ? 'open' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        `;
+        
+        // Contenu du menu (liens)
+        const content = document.createElement('div');
+        content.id = contentId;
+        content.className = `dropdown-content ${isOpen ? 'open' : ''}`;
+        
+        const linksContainer = document.createElement('div');
+        linksContainer.className = 'space-y-2 sm:space-y-3 pt-2 pl-2';
+        
+        menu.links.forEach((link, linkIndex) => {
+          const delay = (index * 0.1) + (linkIndex + 1) * 0.05;
+          const linkElement = createLinkElement(link, delay, false);
+          linksContainer.appendChild(linkElement);
+        });
+        
+        content.appendChild(linksContainer);
+        menuContainer.appendChild(header);
+        menuContainer.appendChild(content);
+        
+        return menuContainer;
+      }
+
+      // Fonction pour ouvrir/fermer un menu déroulant
+      function toggleDropdown(contentId, arrowId) {
+        const content = document.getElementById(contentId);
+        const arrow = document.getElementById(arrowId);
+        
+        if (content && arrow) {
+          content.classList.toggle('open');
+          arrow.classList.toggle('open');
+          
+          // Jouer le son de clic
+          if (globalPlayClickSound) {
+            globalPlayClickSound();
+          }
+        }
+      }
+
+      // Fonction pour générer tous les menus déroulants
+      function generateDropdownMenus() {
+        const container = document.getElementById('dropdown-menus-container');
+        if (!container) return;
+
+        dropdownMenus.forEach((menu, index) => {
+          const menuElement = createDropdownMenu(menu, index);
+          container.appendChild(menuElement);
+        });
+      }
+      
+      // Variable globale pour le son de clic (sera définie dans initAudio)
+      let globalPlayClickSound = null;
+
+      // Générer les menus déroulants au chargement
+      document.addEventListener('DOMContentLoaded', () => {
+        generateDropdownMenus();
+        initAudio();
+      });
+
+      // ============================================
+      // GESTION AUDIO
+      // ============================================
+      function initAudio() {
+        const clickSound = document.getElementById('click-sound');
+        const backgroundMusic = document.getElementById('background-music');
+        const musicToggle = document.getElementById('music-toggle');
+        const musicIconPlay = document.getElementById('music-icon-play');
+        const musicIconPause = document.getElementById('music-icon-pause');
+
+        let musicPlaying = false;
+        let userInteracted = false;
+        let audioContext = null;
+
+        // Créer un son de clic avec Web Audio API (fallback si pas de fichier)
+        function createClickSound() {
+          try {
+            if (!audioContext) {
+              audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            
+          } catch(e) {
+            console.log('Web Audio API non supporté');
+          }
+        }
+
+        function playClickSound() {
+          // Essayer d'abord le fichier audio
+          if (clickSound && clickSound.readyState >= 2 && userInteracted) {
+            clickSound.currentTime = 0;
+            clickSound.play().catch(err => {
+              // Si échec, utiliser Web Audio API
+              playGeneratedClick();
+            });
+          } else if (userInteracted) {
+            // Utiliser le son généré
+            playGeneratedClick();
+          }
+        }
+        
+        // Rendre playClickSound accessible globalement
+        globalPlayClickSound = playClickSound;
+
+        function playGeneratedClick() {
+          try {
+            if (!audioContext) {
+              audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = 800;
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.1);
+          } catch(e) {
+            console.log('Erreur génération son:', e);
+          }
+        }
+
+        // Son de clic sur les liens
+        document.addEventListener('click', (e) => {
+          if (e.target.closest('a[href]')) {
+            playClickSound();
+          }
+        });
+
+        // Toggle musique
+        if (musicToggle) {
+          musicToggle.addEventListener('click', () => {
+            if (!userInteracted) {
+              userInteracted = true;
+              // Première interaction - démarrer la musique
+              if (backgroundMusic) {
+                backgroundMusic.volume = 0.4; // Volume à 30%
+                backgroundMusic.play().then(() => {
+                  musicPlaying = true;
+                  updateMusicIcon(true);
+                }).catch(err => {
+                  console.log('Erreur lecture musique:', err);
+                  // Si autoplay bloqué, on attend une interaction
+                });
+              }
+            } else {
+              // Toggle play/pause
+              if (musicPlaying) {
+                backgroundMusic.pause();
+                musicPlaying = false;
+                updateMusicIcon(false);
+              } else {
+                backgroundMusic.play();
+                musicPlaying = true;
+                updateMusicIcon(true);
+              }
+            }
+          });
+        }
+
+        function updateMusicIcon(playing) {
+          if (musicIconPlay && musicIconPause) {
+            if (playing) {
+              musicIconPlay.classList.add('hidden');
+              musicIconPause.classList.remove('hidden');
+            } else {
+              musicIconPlay.classList.remove('hidden');
+              musicIconPause.classList.add('hidden');
+            }
+          }
+        }
+
+        // Détecter toute interaction utilisateur pour débloquer l'audio
+        const enableAudio = () => {
+          if (!userInteracted) {
+            userInteracted = true;
+            if (backgroundMusic && musicToggle) {
+              backgroundMusic.volume = 0.3;
+              // Ne pas jouer automatiquement, attendre le clic sur le bouton
+            }
+          }
+        };
+
+        // Écouter plusieurs types d'interactions
+        ['click', 'touchstart', 'keydown'].forEach(event => {
+          document.addEventListener(event, enableAudio, { once: true });
+        });
+      }
+    </script>
+  </body>
+</html>
